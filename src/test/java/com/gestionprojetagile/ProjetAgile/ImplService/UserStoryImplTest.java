@@ -1,9 +1,15 @@
 package com.gestionprojetagile.ProjetAgile.ImplService;
 
-import com.gestionprojetagile.ProjetAgile.web.Enities.*;
-import com.gestionprojetagile.ProjetAgile.web.exceptions.*;
-import com.gestionprojetagile.ProjetAgile.web.repositories.*;
-import com.gestionprojetagile.ProjetAgile.web.service.ImplService.UserStoryImpl;
+import com.gestionprojetagile.projetpgile.web.Enities.Epic;
+import com.gestionprojetagile.projetpgile.web.Enities.ProductBacklog;
+import com.gestionprojetagile.projetpgile.web.Enities.SprintBacklog;
+import com.gestionprojetagile.projetpgile.web.Enities.UserStory;
+import com.gestionprojetagile.projetpgile.web.exceptions.UserStoryNotFoundException;
+import com.gestionprojetagile.projetpgile.web.repositories.EpicRepo;
+import com.gestionprojetagile.projetpgile.web.repositories.ProdBacklogRepo;
+import com.gestionprojetagile.projetpgile.web.repositories.SprintBacklogRepo;
+import com.gestionprojetagile.projetpgile.web.repositories.UserStoryRepo;
+import com.gestionprojetagile.projetpgile.web.service.implservice.UserStoryImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -184,6 +190,10 @@ class UserStoryImplTest {
         userStoryService.prioritizeUserStoriesSprintBl(1L);
 
         verify(sprintBacklogRepo, times(1)).findById(1L);
-        assertFalse(sprintBacklog.getUserstories().isEmpty());
+        verify(userStoryRepo, times(1)).findAllBySprintBacklogOrderByPriority(sprintBacklog);
+
+        // Vérifier que la logique métier a bien affecté les données
+        assertEquals(1, sprintBacklog.getUserstories().size());
     }
+
 }

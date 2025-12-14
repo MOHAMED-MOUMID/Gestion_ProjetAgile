@@ -8,6 +8,9 @@ class ProjetAgileApplicationTests {
 
 	@Test
 	void contextLoads() {
+
+		// Cette méthode est intentionnellement vide.
+		// Le test réussira si le contexte Spring Boot se charge correctement.
 	}
 
 }

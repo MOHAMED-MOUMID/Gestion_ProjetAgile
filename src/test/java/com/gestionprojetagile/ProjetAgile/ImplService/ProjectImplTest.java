@@ -1,9 +1,9 @@
 package com.gestionprojetagile.ProjetAgile.ImplService;
 
 
-import com.gestionprojetagile.ProjetAgile.web.Enities.Project;
-import com.gestionprojetagile.ProjetAgile.web.repositories.ProjectRepo;
-import com.gestionprojetagile.ProjetAgile.web.service.ImplService.ProjectImpl;
+import com.gestionprojetagile.projetpgile.web.Enities.Project;
+import com.gestionprojetagile.projetpgile.web.repositories.ProjectRepo;
+import com.gestionprojetagile.projetpgile.web.service.implservice.ProjectImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -94,6 +94,17 @@ public class ProjectImplTest {
 
     @Test
     void testGetProjectById_NotFound() {
+        when(projectRepo.findById(1L)).thenReturn(Optional.empty());
 
+        Exception exception = assertThrows(
+                RuntimeException.class,
+                () -> projectService.getProjectById(1L)
+        );
+
+        assertEquals("Projet avec l'ID 1 non trouvé", exception.getMessage());
+
+        verify(projectRepo, times(1)).findById(1L);
     }
-    }
+
+
+}

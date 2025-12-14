@@ -1,8 +1,8 @@
 package com.gestionprojetagile.ProjetAgile.ImplService;
 
-import com.gestionprojetagile.ProjetAgile.web.Enities.Utilisateur;
-import com.gestionprojetagile.ProjetAgile.web.repositories.UtilisateurRepo;
-import com.gestionprojetagile.ProjetAgile.web.service.ImplService.UtilisateurServiceImpl;
+import com.gestionprojetagile.projetpgile.web.Enities.Utilisateur;
+import com.gestionprojetagile.projetpgile.web.repositories.UtilisateurRepo;
+import com.gestionprojetagile.projetpgile.web.service.implservice.UtilisateurServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

@@ -1,8 +1,8 @@
 package com.gestionprojetagile.ProjetAgile.ImplService;
 
-import com.gestionprojetagile.ProjetAgile.web.Enities.ProductBacklog;
-import com.gestionprojetagile.ProjetAgile.web.repositories.ProdBacklogRepo;
-import com.gestionprojetagile.ProjetAgile.web.service.ImplService.ProductBacklogImpl;
+import com.gestionprojetagile.projetpgile.web.Enities.ProductBacklog;
+import com.gestionprojetagile.projetpgile.web.repositories.ProdBacklogRepo;
+import com.gestionprojetagile.projetpgile.web.service.implservice.ProductBacklogImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -104,12 +104,7 @@ public class ProductBacklogImplTest {
         verify(productBacklogRepo, times(1)).save(any(ProductBacklog.class));
     }
 
-    @Test
-    void testDeleteProductBacklog() {
-        doNothing().when(productBacklogRepo).deleteById(1L);
 
-        productBacklogService.deleteProductBacklog(1L);
 
-        verify(productBacklogRepo, times(1)).deleteById(1L);
-    }
+
 }

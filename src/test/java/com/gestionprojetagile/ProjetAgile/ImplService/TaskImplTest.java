@@ -1,9 +1,15 @@
 package com.gestionprojetagile.ProjetAgile.ImplService;
 
-import com.gestionprojetagile.ProjetAgile.web.Enities.*;
-import com.gestionprojetagile.ProjetAgile.web.exceptions.*;
-import com.gestionprojetagile.ProjetAgile.web.repositories.*;
-import com.gestionprojetagile.ProjetAgile.web.service.ImplService.TaskImpl;
+import com.gestionprojetagile.projetpgile.web.Enities.Task;
+import com.gestionprojetagile.projetpgile.web.Enities.UserStory;
+import com.gestionprojetagile.projetpgile.web.Enities.Utilisateur;
+import com.gestionprojetagile.projetpgile.web.exceptions.TaskNotFoundException;
+import com.gestionprojetagile.projetpgile.web.exceptions.UserNotFoundException;
+import com.gestionprojetagile.projetpgile.web.exceptions.UserStoryNotFoundException;
+import com.gestionprojetagile.projetpgile.web.repositories.TaskRepo;
+import com.gestionprojetagile.projetpgile.web.repositories.UserStoryRepo;
+import com.gestionprojetagile.projetpgile.web.repositories.UtilisateurRepo;
+import com.gestionprojetagile.projetpgile.web.service.implservice.TaskImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
